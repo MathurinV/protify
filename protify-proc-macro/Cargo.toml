@@ -24,7 +24,7 @@ quote = "1.0"
 syn = { version = "2", features = ["extra-traits", "full"] }
 convert_case = { workspace = true }
 proto-types = { workspace = true, features = ["default", "protovalidate"] }
-syn-utils = { version = "0.5.0", path = "../../syn-utils/" }
+syn-utils = "0.5.0"
 prost-reflect = { version = "0.16", optional = true }
 paste = "1"
 bytes = "1"

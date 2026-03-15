@@ -49,15 +49,15 @@ diesel = { version = "2", features = [
   "sqlite",
   "returning_clauses_for_sqlite_3_35",
 ] }
-proto-types = { version = "0.2.2", path = "../proto-types/proto-types/", default-features = false }
+proto-types = { version = "0.2.2", default-features = false }
 tonic = { version = "0.14.3", default-features = false }
 tonic-prost = "0.14.3"
 prost = { version = "0.14.3", default-features = false, features = ["derive"] }
 tonic-prost-build = "0.14.3"
 serde = { version = "1", features = ["derive"] }
 chrono = "0.4"
-protocheck-core = { path = "../protocheck/core" }
-protocheck-proc-macro = { path = "../protocheck/proc_macro/" }
+protocheck-core = "0.1.11"
+protocheck-proc-macro = "0.1.11"
 itertools = "0.14"
 constcat = "0.6"
 float_eq = "1"

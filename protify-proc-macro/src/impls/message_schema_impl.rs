@@ -65,7 +65,7 @@ impl MessageCtx<'_> {
 			..
 		} = &self.message_attrs;
 
-		let entries_tokens = if self.fields_data.is_empty() {
+		let entries_tokens = if self.has_errors {
 			quote! { unimplemented!() }
 		} else {
 			let tokens = self

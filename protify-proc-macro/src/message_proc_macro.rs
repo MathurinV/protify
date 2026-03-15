@@ -75,7 +75,9 @@ pub fn message_proc_macro(mut item: ItemStruct, macro_attrs: TokenStream2) -> To
 		}
 	};
 
-	if !errors.is_empty() {
+	let has_errors = !errors.is_empty();
+
+	if has_errors {
 		// This will trigger all of the fallback impls that expand to unimplemented!
 		fields_data.clear();
 	}
@@ -142,6 +144,7 @@ pub fn message_proc_macro(mut item: ItemStruct, macro_attrs: TokenStream2) -> To
 			.unwrap_or(&item.ident),
 		fields_data,
 		message_attrs: &message_attrs,
+		has_errors,
 	};
 
 	let consistency_checks = errors
@@ -166,6 +169,7 @@ pub struct MessageCtx<'a> {
 	pub proto_struct_ident: &'a Ident,
 	pub fields_data: Vec<FieldDataKind>,
 	pub message_attrs: &'a MessageAttrs,
+	pub has_errors: bool,
 }
 
 #[derive(Default)]

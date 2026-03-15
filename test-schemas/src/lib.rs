@@ -815,3 +815,7 @@ impl_numeric!(fixed64, u64);
 impl_numeric!(fixed32, u32);
 impl_numeric!(double, f64, finite);
 impl_numeric!(float, f32, finite);
+
+// Checks that empty structs (no fields) are supported
+#[proto_message]
+pub struct EmptyMessage {}
